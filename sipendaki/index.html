@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="SIPENDAKI" />
+    <link rel="manifest" href="./manifest.json" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://bbpmpjatim.kemendikdasmen.go.id/main/wp-content/uploads/2026/03/JENAMA-BBPMP-Jawa-Timur.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://bbpmpjatim.kemendikdasmen.go.id/main/wp-content/uploads/2026/03/JENAMA-BBPMP-Jawa-Timur.png"
+    />
+    <title>SIPENDAKI - Sistem Informasi Pengelolaan Data Kegiatan</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #1e3a8a;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #appFrame {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border: none;
+        display: block;
+        background: #f8fafc;
+      }
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: linear-gradient(160deg, #1d4ed8 0%, #1e1b4b 100%);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        transition: opacity 0.35s ease;
+      }
+      #splash.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash .logo-box {
+        background: #ffffff;
+        padding: 14px 22px;
+        border-radius: 20px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      }
+      #splash img {
+        height: 64px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+      }
+      #splash h1 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-align: center;
+        padding: 0 20px;
+      }
+      #splash p {
+        font-size: 13px;
+        color: #bfdbfe;
+        text-align: center;
+        padding: 0 24px;
+      }
+      .spinner {
+        width: 26px;
+        height: 26px;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+        border-top-color: #facc15;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-top: 6px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #installBanner {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        width: calc(100% - 24px);
+        max-width: 460px;
+        background: #0f172a;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        padding: 10px 14px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        font-size: 12px;
+      }
+      #installBanner button.btn-install {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #installBanner button.btn-close {
+        background: transparent;
+        color: #94a3b8;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 2px 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash">
+      <div class="logo-box">
+        <img
+          src="https://bbpmpjatim.kemendikdasmen.go.id/main/wp-content/uploads/2026/03/JENAMA-BBPMP-Jawa-Timur.png"
+          alt="Logo BBPMP Jawa Timur"
+        />
+      </div>
+      <h1>SIPENDAKI</h1>
+      <p>Sistem Informasi Pengelolaan Data Kegiatan<br />BBPMP Provinsi Jawa Timur</p>
+      <div class="spinner"></div>
+    </div>
+
+    <div id="installBanner">
+      <span>
+        Pasang ikon <b>SIPENDAKI</b> di layar utama HP untuk akses cepat layar penuh!
+      </span>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <button type="button" class="btn-install" id="btnInstallApp">
+          Pasang
+        </button>
+        <button
+          type="button"
+          class="btn-close"
+          onclick="document.getElementById('installBanner').style.display = 'none'"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <iframe
+      id="appFrame"
+      src=""
+      allow="clipboard-write; clipboard-read"
+      onload="hideSplash()"
+    >
+    </iframe>
+
+    <script>
+      const GAS_BASE_URL =
+        "https://script.google.com/macros/s/AKfycbyHeSl32QmT1i9bA9TJkXutZALESwaTfA_cezHPjcV154XmSQWxud1Q9glHUNzxHvpHPA/exec";
+
+      // Teruskan query parameter (misal ?kegiatan=KEG-xxx) ke dalam iframe Apps Script
+      (function initIframeUrl() {
+        const frame = document.getElementById("appFrame");
+        const query = window.location.search || "";
+        frame.src = GAS_BASE_URL + query;
+      })();
+
+      function hideSplash() {
+        var s = document.getElementById("splash");
+        if (s) s.classList.add("hide");
+      }
+      setTimeout(hideSplash, 4500);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        var isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone;
+        if (!isStandalone) {
+          document.getElementById("installBanner").style.display = "flex";
+        }
+      });
+
+      document
+        .getElementById("btnInstallApp")
+        .addEventListener("click", function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            document.getElementById("installBanner").style.display = "none";
+          });
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "SIPENDAKI - Sistem Informasi Pengelolaan Data Kegiatan",
+  "short_name": "SIPENDAKI",
+  "description": "Sistem Informasi Pengelolaan Data Kegiatan BBPMP Provinsi Jawa Timur",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "https://bbpmpjatim.kemendikdasmen.go.id/main/wp-content/uploads/2026/03/JENAMA-BBPMP-Jawa-Timur.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
